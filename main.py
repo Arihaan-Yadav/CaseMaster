@@ -1,4 +1,6 @@
 import argparse
+import os
+import time
 from getpass import getpass
 
 from auth.authentication import Auth
@@ -11,7 +13,6 @@ from exceptions.exceptions import (
     InvalidClueError,
     InvalidPasswordError,
     NoPasswordSetError,
-    NoteNotFoundError,
     PasswordAlreadySetError,
     PasswordTooShortError,
     WitnessNotFoundError,
@@ -58,14 +59,28 @@ def parse_arguments():
     return parser.parse_args()
 
 
+def clear_screen():
+    os.system("cls" if os.name == "nt" else "clear")
+
+
+def pause():
+    input("\nPress Enter to continue...")
+
+
 def cli():
     cases = {}
 
+    clear_screen()
+    print("=" * 50)
+    print("              🔎 CASEFILE 🔎")
+    print("=" * 50)
+    print()
+    print("Welcome to CaseFile!")
+    print("Your investigation management system.")
+    time.sleep(2)
+
     while True:
-        print()
-        print("=" * 50)
-        print("              🔎 CASEFILE 🔎")
-        print("=" * 50)
+        clear_screen()
         print("1.  Create Case")
         print("2.  View Case")
         print("3.  List Cases")
@@ -110,6 +125,7 @@ def cli():
                 case_id = int(input("Enter case ID: "))
             except ValueError:
                 print("❌ Invalid case ID. Please enter a number.")
+                pause()
                 continue
 
             title = input("Enter case title: ")
@@ -120,6 +136,7 @@ def cli():
 
                 if case_id in cases:
                     print("❌ A case with this ID already exists.")
+                    pause()
                     continue
 
                 cases[case_id] = case
@@ -140,10 +157,12 @@ def cli():
                 case_id = int(input("Enter case ID: "))
             except ValueError:
                 print("❌ Invalid case ID.")
+                pause()
                 continue
 
             if case_id not in cases:
                 print("❌ No case found with the following case ID.")
+                pause()
                 continue
 
             case = cases[case_id]
@@ -165,6 +184,7 @@ def cli():
 
             if not cases:
                 print("📂 No cases found.")
+                pause()
                 continue
 
             for case in cases.values():
@@ -187,6 +207,7 @@ def cli():
 
             if not keyword:
                 print("❌ Search keyword cannot be empty.")
+                pause()
                 continue
 
             found = False
@@ -215,10 +236,12 @@ def cli():
                 case_id = int(input("Enter case ID: "))
             except ValueError:
                 print("❌ Invalid case ID.")
+                pause()
                 continue
 
             if case_id not in cases:
                 print("❌ No case found with the following case ID.")
+                pause()
                 continue
 
             cases[case_id].close()
@@ -236,10 +259,12 @@ def cli():
                 case_id = int(input("Enter case ID: "))
             except ValueError:
                 print("❌ Invalid case ID.")
+                pause()
                 continue
 
             if case_id not in cases:
                 print("❌ No case found with the following case ID.")
+                pause()
                 continue
 
             cases[case_id].reopen()
@@ -257,16 +282,19 @@ def cli():
                 case_id = int(input("Enter case ID: "))
             except ValueError:
                 print("❌ Invalid case ID.")
+                pause()
                 continue
 
             if case_id not in cases:
                 print("❌ No case found with the following case ID.")
+                pause()
                 continue
 
             try:
                 clue_id = int(input("Enter clue ID: "))
             except ValueError:
                 print("❌ Invalid clue ID.")
+                pause()
                 continue
 
             clue_type = input("Enter clue type: ").strip().upper()
@@ -301,26 +329,31 @@ def cli():
                 case_id = int(input("Enter case ID: "))
             except ValueError:
                 print("❌ Invalid case ID.")
+                pause()
                 continue
 
             if case_id not in cases:
                 print("❌ No case found with the following ID.")
+                pause()
                 continue
 
             case = cases[case_id]
 
             if not case.clues:
                 print("📂 No clues found for this case.")
+                pause()
                 continue
 
             try:
                 clue_id = int(input("Enter clue ID: "))
             except ValueError:
                 print("❌ Invalid clue ID.")
+                pause()
                 continue
 
             if clue_id not in case.clues:
                 print("❌ No clue found with the following clue ID.")
+                pause()
                 continue
 
             clue = case.clues[clue_id]
@@ -346,24 +379,29 @@ def cli():
                 case_id = int(input("Enter case ID: "))
             except ValueError:
                 print("❌ Invalid case ID.")
+                pause()
                 continue
 
             if case_id not in cases:
                 print("❌ No case found with the following ID.")
+                pause()
                 continue
 
             if not cases[case_id].clues:
                 print("📂 No clues found for this case.")
+                pause()
                 continue
 
             try:
                 clue_id = int(input("Enter clue ID: "))
             except ValueError:
                 print("❌ Invalid clue ID.")
+                pause()
                 continue
 
             if clue_id not in cases[case_id].clues:
                 print("❌ No clue found with the following clue ID.")
+                pause()
                 continue
 
             cases[case_id].clues[clue_id].verify()
@@ -381,24 +419,29 @@ def cli():
                 case_id = int(input("Enter case ID: "))
             except ValueError:
                 print("❌ Invalid case ID.")
+                pause()
                 continue
 
             if case_id not in cases:
                 print("❌ No case found with the following ID.")
+                pause()
                 continue
 
             if not cases[case_id].clues:
                 print("📂 No clues found for this case.")
+                pause()
                 continue
 
             try:
                 clue_id = int(input("Enter clue ID: "))
             except ValueError:
                 print("❌ Invalid clue ID.")
+                pause()
                 continue
 
             if clue_id not in cases[case_id].clues:
                 print("❌ No clue found with the following clue ID.")
+                pause()
                 continue
 
             cases[case_id].clues[clue_id].unverify()
@@ -416,16 +459,19 @@ def cli():
                 case_id = int(input("Enter case ID: "))
             except ValueError:
                 print("❌ Invalid case ID.")
+                pause()
                 continue
 
             if case_id not in cases:
                 print("❌ No case found with the following ID.")
+                pause()
                 continue
 
             try:
                 witness_id = int(input("Enter witness ID: "))
             except ValueError:
                 print("❌ Invalid witness ID.")
+                pause()
                 continue
 
             name = input("Enter witness name: ").strip()
@@ -443,6 +489,7 @@ def cli():
                 age = int(age_input) if age_input else None
             except ValueError:
                 print("❌ Invalid age.")
+                pause()
                 continue
 
             contact = contact if contact else None
@@ -476,26 +523,31 @@ def cli():
                 case_id = int(input("Enter case ID: "))
             except ValueError:
                 print("❌ Invalid case ID.")
+                pause()
                 continue
 
             if case_id not in cases:
                 print("❌ No case found with the following ID.")
+                pause()
                 continue
 
             case = cases[case_id]
 
             if not case.witnesses:
                 print("📂 No witnesses found for this case.")
+                pause()
                 continue
 
             try:
                 witness_id = int(input("Enter witness ID: "))
             except ValueError:
                 print("❌ Invalid witness ID.")
+                pause()
                 continue
 
             if witness_id not in case.witnesses:
                 print("❌ No witness found with the following witness ID.")
+                pause()
                 continue
 
             witness = case.witnesses[witness_id]
@@ -520,24 +572,29 @@ def cli():
                 case_id = int(input("Enter case ID: "))
             except ValueError:
                 print("❌ Invalid case ID.")
+                pause()
                 continue
 
             if case_id not in cases:
                 print("❌ No case found with the following ID.")
+                pause()
                 continue
 
             if not cases[case_id].witnesses:
                 print("📂 No witnesses found for this case.")
+                pause()
                 continue
 
             try:
                 witness_id = int(input("Enter witness ID: "))
             except ValueError:
                 print("❌ Invalid witness ID.")
+                pause()
                 continue
 
             if witness_id not in cases[case_id].witnesses:
                 print("❌ No witness found with the following witness ID.")
+                pause()
                 continue
 
             new_statement = input("Enter new statement: ").strip()
@@ -563,40 +620,48 @@ def cli():
                 case_id = int(input("Enter case ID: "))
             except ValueError:
                 print("❌ Invalid case ID.")
+                pause()
                 continue
 
             if case_id not in cases:
                 print("❌ No case found with the following ID.")
+                pause()
                 continue
 
             case = cases[case_id]
 
             if not case.witnesses:
                 print("📂 No witnesses found for this case.")
+                pause()
                 continue
 
             if not case.clues:
                 print("📂 No clues found for this case.")
+                pause()
                 continue
 
             try:
                 witness_id = int(input("Enter witness ID: "))
             except ValueError:
                 print("❌ Invalid witness ID.")
+                pause()
                 continue
 
             if witness_id not in case.witnesses:
                 print("❌ No witness found with the following witness ID.")
+                pause()
                 continue
 
             try:
                 clue_id = int(input("Enter clue ID: "))
             except ValueError:
                 print("❌ Invalid clue ID.")
+                pause()
                 continue
 
             if clue_id not in case.clues:
                 print("❌ No clue found with the following clue ID.")
+                pause()
                 continue
 
             try:
@@ -618,38 +683,45 @@ def cli():
                 case_id = int(input("Enter case ID: "))
             except ValueError:
                 print("❌ Invalid case ID.")
+                pause()
                 continue
 
             if case_id not in cases:
                 print("❌ No case found with the following ID.")
+                pause()
                 continue
 
             case = cases[case_id]
 
             if not case.witnesses:
                 print("📂 No witnesses found for this case.")
+                pause()
                 continue
 
             try:
                 witness_id = int(input("Enter witness ID: "))
             except ValueError:
                 print("❌ Invalid witness ID.")
+                pause()
                 continue
 
             if witness_id not in case.witnesses:
                 print("❌ No witness found with the following witness ID.")
+                pause()
                 continue
 
             try:
                 clue_id = int(input("Enter clue ID: "))
             except ValueError:
                 print("❌ Invalid clue ID.")
+                pause()
                 continue
 
             witness = case.witnesses[witness_id]
 
             if clue_id not in witness.linked_clues:
                 print("❌ This clue is not linked to the witness.")
+                pause()
                 continue
 
             witness.linked_clues.remove(clue_id)
@@ -667,16 +739,19 @@ def cli():
                 case_id = int(input("Enter case ID: "))
             except ValueError:
                 print("❌ Invalid case ID.")
+                pause()
                 continue
 
             if case_id not in cases:
                 print("❌ No case found with the following ID.")
+                pause()
                 continue
 
             try:
                 note_id = int(input("Enter note ID: "))
             except ValueError:
                 print("❌ Invalid note ID.")
+                pause()
                 continue
 
             content = input("Enter note content: ").strip()
@@ -703,26 +778,31 @@ def cli():
                 case_id = int(input("Enter case ID: "))
             except ValueError:
                 print("❌ Invalid case ID.")
+                pause()
                 continue
 
             if case_id not in cases:
                 print("❌ No case found with the following ID.")
+                pause()
                 continue
 
             case = cases[case_id]
 
             if not case.notes:
                 print("📂 No notes found for this case.")
+                pause()
                 continue
 
             try:
                 note_id = int(input("Enter note ID: "))
             except ValueError:
                 print("❌ Invalid note ID.")
+                pause()
                 continue
 
             if note_id not in case.notes:
                 print("❌ No note found with the following note ID.")
+                pause()
                 continue
 
             note = case.notes[note_id]
@@ -744,32 +824,38 @@ def cli():
                 case_id = int(input("Enter case ID: "))
             except ValueError:
                 print("❌ Invalid case ID.")
+                pause()
                 continue
 
             if case_id not in cases:
                 print("❌ No case found with the following ID.")
+                pause()
                 continue
 
             case = cases[case_id]
 
             if not case.notes:
                 print("📂 No notes found for this case.")
+                pause()
                 continue
 
             try:
                 note_id = int(input("Enter note ID: "))
             except ValueError:
                 print("❌ Invalid note ID.")
+                pause()
                 continue
 
             if note_id not in case.notes:
                 print("❌ No note found with the following note ID.")
+                pause()
                 continue
 
             new_content = input("Enter new note content: ").strip()
 
             if not new_content:
                 print("❌ Note content cannot be empty.")
+                pause()
                 continue
 
             case.notes[note_id].content = new_content
@@ -787,26 +873,31 @@ def cli():
                 case_id = int(input("Enter case ID: "))
             except ValueError:
                 print("❌ Invalid case ID.")
+                pause()
                 continue
 
             if case_id not in cases:
                 print("❌ No case found with the following ID.")
+                pause()
                 continue
 
             case = cases[case_id]
 
             if not case.notes:
                 print("📂 No notes found for this case.")
+                pause()
                 continue
 
             try:
                 note_id = int(input("Enter note ID: "))
             except ValueError:
                 print("❌ Invalid note ID.")
+                pause()
                 continue
 
             if note_id not in case.notes:
                 print("❌ No note found with the following note ID.")
+                pause()
                 continue
 
             del case.notes[note_id]
@@ -824,10 +915,12 @@ def cli():
                 case_id = int(input("Enter case ID: "))
             except ValueError:
                 print("❌ Invalid case ID.")
+                pause()
                 continue
 
             if case_id not in cases:
                 print("❌ No case found with the following ID.")
+                pause()
                 continue
 
             case = cases[case_id]
@@ -865,10 +958,12 @@ def cli():
                 case_id = int(input("Enter case ID: "))
             except ValueError:
                 print("❌ Invalid case ID.")
+                pause()
                 continue
 
             if case_id not in cases:
                 print("❌ No case found with the following ID.")
+                pause()
                 continue
 
             file_name = input(
@@ -877,6 +972,7 @@ def cli():
 
             if not file_name:
                 print("❌ File name cannot be empty.")
+                pause()
                 continue
 
             if not file_name.lower().endswith(".json"):
@@ -903,6 +999,7 @@ def cli():
 
             if not file_name:
                 print("❌ File name cannot be empty.")
+                pause()
                 continue
 
             if not file_name.lower().endswith(".json"):
@@ -937,6 +1034,8 @@ def cli():
         # ---------------- INVALID CHOICE ----------------
         else:
             print("❌ Invalid choice. Please select a valid option.")
+
+        pause()
 
 
 if __name__ == "__main__":
