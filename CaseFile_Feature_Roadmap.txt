@@ -1,0 +1,173 @@
+CASEFILE - FEATURE ROADMAP
+=============================
+
+CURRENT STATUS
+--------------
+[✓] Case class
+[✓] CaseManager
+[✓] Custom case exceptions
+[✓] Clue class
+[✓] Clue verification/unverification
+[✓] Clue validation
+[✓] Case <-> Clue integration
+[✓] Witness class
+[✓] Witness validation
+[✓] Case <-> Witness integration
+[✓] Custom exceptions for cases, clues, and witnesses
+[✓] Basic tests for current features
+
+
+FEATURES TO ADD
+---------------
+
+1. NOTES
+   [done ] Create Note class
+   [done ] Note ID
+   [done ] Note content
+   [done ] Creation timestamp
+   [done ] Note validation
+   [done ] Custom Note exceptions
+   [done ] Add notes to Case
+   [done ] Get a note
+   [done ] Get all notes
+   [done ] Remove a note
+   [done ] Test all Note functionality
+
+
+2. CASE MANAGEMENT
+   [ ] Improve CaseManager
+   [ ] Update case information
+   [ ] Delete cases
+   [ ] Search cases
+   [ ] Filter cases by status
+   [ ] List open cases
+   [ ] List closed cases
+
+
+3. WITNESS FEATURES
+   [ ] Edit/update witness statement
+   [ ] Search witnesses
+   [ ] Link witnesses to specific clues/testimony
+   [ ] Optional witness details
+
+
+4. CLUE / EVIDENCE FEATURES
+   [ ] Edit clue information
+   [ ] Search clues
+   [ ] Filter clues by type
+   [ ] Filter verified/unverified clues
+   [ ] Link clues to witnesses where appropriate
+
+
+5. SEARCH & FILTER SYSTEM
+   [ ] Search cases by title
+   [ ] Search cases by description
+   [ ] Search clues
+   [ ] Search witnesses
+   [ ] Filter by case status
+   [ ] Filter clues by type
+   [ ] Filter verified clues
+
+
+6. CASE STATISTICS
+   [ ] Number of cases
+   [ ] Open vs closed cases
+   [ ] Number of clues per case
+   [ ] Number of verified clues
+   [ ] Number of witnesses per case
+   [ ] Number of notes per case
+
+
+7. SAVE / LOAD
+   [ ] Save CaseFile data to JSON
+   [ ] Load CaseFile data from JSON
+   [ ] Convert objects to dictionaries
+   [ ] Reconstruct objects from dictionaries
+   [ ] Handle missing/corrupt data safely
+
+
+8. CLI
+   [ ] Main menu
+   [ ] Create case
+   [ ] View cases
+   [ ] Select a case
+   [ ] Close/reopen case
+   [ ] Add/view/remove clues
+   [ ] Verify/unverify clues
+   [ ] Add/view/remove witnesses
+   [ ] Add/view/remove notes
+   [ ] Search/filter
+   [ ] View statistics
+   [ ] Save data
+   [ ] Load data
+   [ ] Exit
+
+
+9. TESTING
+   [ ] Create proper pytest test files
+   [ ] Test Case
+   [ ] Test CaseManager
+   [ ] Test Clue
+   [ ] Test Witness
+   [ ] Test Notes
+   [ ] Test search/filter functions
+   [ ] Test JSON save/load
+   [ ] Test CLI-related logic
+   [ ] Test edge cases
+   [ ] Test custom exceptions
+
+
+10. PROJECT QUALITY
+    [ ] Type hints everywhere appropriate
+    [ ] Clean imports
+    [ ] Docstrings where useful
+    [ ] Better error messages
+    [ ] Keep classes separated by responsibility
+    [ ] Refactor repeated code where appropriate
+    [ ] Add README.md
+    [ ] Add requirements.txt if external packages are used
+    [ ] Organize project cleanly
+
+
+OPTIONAL ADVANCED FEATURES
+--------------------------
+These can be added after the core project works.
+
+[ ] Case priority (LOW / MEDIUM / HIGH)
+[ ] Suspect class
+[ ] Link suspects to cases
+[ ] Link suspects to clues
+[ ] Timeline of case events
+[ ] Evidence chain of custody
+[ ] Tags for clues/cases
+[ ] Case activity log
+[ ] Export case report
+[ ] Statistics dashboard
+[ ] Better CLI interface
+[ ] Colored CLI output
+[ ] SQLite database instead of JSON
+[ ] User accounts / investigators
+[ ] Multiple investigators per case
+
+
+SUGGESTED BUILD ORDER
+---------------------
+1. Notes
+2. Finish Witness features
+3. Finish Clue features
+4. Search & filtering
+5. Case statistics
+6. JSON save/load
+7. CLI
+8. Proper pytest test suite
+9. README and cleanup
+10. Optional advanced features
+
+
+PROJECT GOAL
+------------
+Turn CaseFile into a complete Python CLI investigation-management system
+with OOP, custom exceptions, testing, persistence, searching, statistics,
+and a clean user interface.
+
+Build each feature incrementally and test it before moving to the next.
