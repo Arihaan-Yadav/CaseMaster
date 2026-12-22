@@ -1,0 +1,2 @@
+# CaseMaster
+Self-learning project.
