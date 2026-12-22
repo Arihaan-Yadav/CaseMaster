@@ -1,8 +1,5 @@
-
 import json
-
 import pytest
-
 from auth.authentication import Auth
 from exceptions.exceptions import (
     InvalidPasswordError,
