@@ -515,6 +515,14 @@ If a case file is invalid or corrupted, CaseFile reports the problem using its f
 
 ---
 
+### Versions
+## v1.0 
+The first version of CaseMaster.
+## v1.1
+Coming Soon.
+
+---
+
 ## License
 
 This project is currently intended as a personal learning and development project.
